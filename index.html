@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movimento Fisioterapia & Pilates · Setor Marista, Goiânia</title>
+  <meta name="description" content="Fisioterapia ortopédica, esportiva e pilates clínico no Setor Marista, em Goiânia. Turmas de no máximo 3 alunos, sempre com fisioterapeuta. Agende sua avaliação inicial.">
+  <meta property="og:title" content="Movimento Fisioterapia & Pilates">
+  <meta property="og:description" content="Mova-se sem dor. Fisioterapia e pilates clínico com turmas de até 3 alunos, em Goiânia.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#F1ECE2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141414'/%3E%3Cpath d='M7 23V9h3.2l5.8 8.2L21.8 9H25v14h-3.4v-8.4L16 22.4l-5.6-7.8V23z' fill='%23F1ECE2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            papel: '#F1ECE2', areia: '#E7E0D2', tinta: '#141414', terracota: '#E0482B',
+            oliva: '#6B7A2A', mostarda: '#D9A21B', marinho: '#1F3D5C', cinza: '#5E5850',
+          },
+          fontFamily: {
+            sans: ['Archivo', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    .rotulo { @apply font-mono text-[11px] uppercase tracking-[.08em]; }
+  </style>
+  <style>
+    .larga { font-stretch: 125%; font-variation-settings: 'wdth' 125; }
+    .contorno { color: transparent; -webkit-text-stroke: 2px #141414; }
+    @media (min-width: 768px) { .contorno { -webkit-text-stroke-width: 3px; } }
+    :focus-visible { outline: 3px solid #1F3D5C; outline-offset: 3px; }
+    .titulo-hero { font-stretch: 125%; font-variation-settings: 'wdth' 125; font-weight: 900; text-transform: uppercase; line-height: .84; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; padding: .04em 0; font-size: clamp(40px, 12.4vw, 76px); }
+    @media (min-width: 768px) { .titulo-hero { font-size: 92px; } }
+    @media (min-width: 1024px) { .titulo-hero { font-size: clamp(48px, 7.9vw, 114px); } }
+    .sombra-dura { box-shadow: 8px 8px 0 #141414; }
+    #aluna { -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); }
+
+    /* Título letra a letra */
+    .letra { display: inline-block; transform: translateY(105%); animation: sobe .7s cubic-bezier(.2,.8,.2,1) forwards; }
+    .linha { display: block; overflow: hidden; padding-bottom: .04em; white-space: nowrap; }
+    @keyframes sobe { to { transform: none; } }
+
+    /* Faixa corrida */
+    .faixa { animation: corre 38s linear infinite; }
+    @keyframes corre { to { transform: translateX(-50%); } }
+
+    /* Pontos do mapa da dor */
+    .ponto { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 9999px; display: grid; place-items: center; cursor: pointer; }
+    .ponto::before { content: ''; width: 16px; height: 16px; border-radius: 9999px; background: #E0482B; box-shadow: 0 0 0 3px #F1ECE2; transition: transform .2s, background-color .2s; }
+    .ponto:hover::before { transform: scale(1.25); }
+    .ponto[aria-pressed="true"]::before { background: #E0482B; transform: scale(1.35); animation: sinal 1.4s ease-out infinite; }
+    .ponto { z-index: 2; }
+    @keyframes sinal { 0% { box-shadow: 0 0 0 3px #F1ECE2, 0 0 0 3px rgba(224,72,43,.7); } 100% { box-shadow: 0 0 0 3px #F1ECE2, 0 0 0 16px rgba(224,72,43,0); } }
+    .bonecos { transition: opacity .35s ease, transform .35s ease; }
+    .bonecos.saindo { opacity: 0; transform: translateY(10px); }
+    .card-regiao { transition: opacity .25s ease; }
+    .card-regiao.trocando { opacity: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .letra { animation: none; transform: none; }
+      .faixa { animation: none; }
+      .bonecos, .card-regiao, .ponto::before { transition: none; }
+      .ponto[aria-pressed="true"]::before { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-papel text-tinta font-sans antialiased">
+  <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 bg-tinta text-papel px-4 py-3">Pular para o conteúdo</a>
+
+  <!-- Topo -->
+  <header class="sticky top-0 z-40 bg-papel/95 backdrop-blur border-b border-tinta">
+    <div class="mx-auto max-w-[1400px] px-5 md:px-8 h-16 md:h-[72px] flex items-center gap-6">
+      <a href="#inicio" class="flex items-center gap-5 min-h-[44px]" aria-label="Movimento, início">
+        <span class="larga font-black text-xl tracking-tight uppercase" data-c="nome">Movimento</span><sup class="text-[10px] -ml-4">®</sup>
+        <span class="hidden lg:inline font-mono text-[11px] uppercase tracking-[.12em] text-cinza">Fisioterapia &amp; Pilates · <span data-c="cidadeCurta">GYN</span></span>
+      </a>
+      <nav class="ml-auto hidden md:flex items-center gap-1 text-sm font-medium" aria-label="Seções">
+        <a class="px-3 min-h-[44px] inline-flex items-center hover:underline underline-offset-4" href="#onde-doi">Onde dói?</a>
+        <a class="px-3 min-h-[44px] inline-flex items-center hover:underline underline-offset-4" href="#servicos">Serviços</a>
+        <a class="px-3 min-h-[44px] inline-flex items-center hover:underline underline-offset-4" href="#metodo">Método</a>
+        <a class="px-3 min-h-[44px] inline-flex items-center hover:underline underline-offset-4" href="#planos">Planos</a>
+      </nav>
+      <a href="#agendar" class="ml-auto md:ml-3 inline-flex items-center gap-2 bg-tinta text-papel rounded-full px-5 min-h-[44px] text-sm font-semibold hover:bg-terracota transition-colors">
+        Agendar <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l6-6M4 3h5v5"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- Hero: "MOVA-SE" à esquerda, a aluna no centro, "SEM DOR." à direita (no celular: acima e abaixo).
+         A aluna vai e volta sozinha, sem emenda (ver "Aluna do topo" no script). -->
+    <section id="inicio" class="relative bg-areia overflow-hidden border-b border-tinta">
+      <div class="relative mx-auto max-w-[1400px] px-5 md:px-8 pt-5 md:pt-6 h-[78svh] min-h-[520px] max-h-[720px] md:h-[calc(100svh-72px-104px)] md:min-h-[600px] md:max-h-[860px] flex flex-col">
+        <p class="relative z-30 self-start border border-tinta rotulo px-2.5 py-1.5">(01) · Estúdio clínico desde <span data-c="desde">2016</span></p>
+        <h1 class="sr-only">Mova-se sem dor.</h1>
+
+        <div class="flex-1 min-h-0 grid grid-rows-[auto_minmax(0,1fr)_auto] lg:grid-rows-1 lg:grid-cols-[1fr_minmax(0,18%)_1fr] items-center gap-x-2 mt-3 lg:mt-0 pb-3 lg:pb-0" aria-hidden="true">
+          <p class="titulo-hero text-center lg:text-right lg:-translate-y-[22%]" data-letras>Mova-<br class="hidden lg:block">se</p>
+
+          <!-- Aluna: 120 quadros do vídeo (videos/quadros), desenhados em vai-e-vem suave -->
+          <div class="h-full min-h-0 flex justify-center pointer-events-none mix-blend-multiply">
+            <canvas id="aluna" class="h-full w-auto max-w-none" width="360" height="780"></canvas>
+          </div>
+
+          <p class="titulo-hero text-center lg:text-left lg:translate-y-[22%]" data-letras data-atraso="7"><span class="contorno">Sem</span><br class="hidden lg:block"> dor.</p>
+        </div>
+
+        <button id="pausar-aluna" type="button" class="hidden absolute right-5 md:right-8 top-4 md:top-auto md:bottom-4 z-40 w-11 h-11 place-items-center bg-papel/90 border border-tinta rounded-full hover:bg-tinta hover:text-papel transition-colors" aria-pressed="false" aria-label="Pausar movimento">
+          <svg data-icone="pausar" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect x="2.5" y="1.5" width="3" height="11"/><rect x="8.5" y="1.5" width="3" height="11"/></svg>
+          <svg data-icone="continuar" class="hidden" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M3.5 1.5v11l9-5.5z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Faixa de apoio do topo -->
+    <section class="border-b border-tinta" aria-label="Resumo do estúdio">
+      <div class="mx-auto max-w-[1400px] px-5 md:px-8 py-6 md:py-7 grid gap-5 md:grid-cols-12 md:items-center">
+        <p class="md:col-span-5 text-[15px] leading-relaxed max-w-[44ch]">Fisioterapia ortopédica, esportiva e pilates clínico com avaliação biomecânica completa, no <span data-c="bairro">Setor Marista</span>. Turmas de no máximo 3 alunos e um plano que cabe na sua rotina.</p>
+        <ul class="md:col-span-3 md:col-start-7 rotulo text-cinza leading-6">
+          <li>Sessões de <span data-c="sessao">50 min</span></li>
+          <li data-c="horario">Seg a sáb · 6h às 21h</li>
+          <li><span data-c="bairro">Setor Marista</span>, <span data-c="cidade">Goiânia</span></li>
+        </ul>
+        <a href="#agendar" class="md:col-span-3 md:col-start-10 md:justify-self-end inline-flex items-center justify-between gap-6 bg-terracota text-papel font-semibold px-5 min-h-[52px] hover:bg-tinta transition-colors w-full sm:w-auto">
+          Avaliação inicial
+          <span class="w-7 h-7 rounded-full bg-papel text-terracota grid place-items-center" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Faixa corrida de queixas -->
+    <div class="bg-tinta text-papel overflow-hidden py-4 md:py-5" aria-label="Atendemos: coluna, joelho, ombro, pós-operatório, quadril e pilates clínico">
+      <div class="faixa flex w-max larga font-extrabold uppercase text-[26px] md:text-[34px] leading-none" aria-hidden="true">
+        <div class="flex items-center gap-7 md:gap-9 pr-7 md:pr-9" data-faixa>
+          <span>Coluna</span><span class="text-terracota">✱</span><span>Joelho</span><span class="text-terracota">✱</span><span>Ombro</span><span class="text-terracota">✱</span><span>Pós-operatório</span><span class="text-terracota">✱</span><span>Quadril</span><span class="text-terracota">✱</span><span>Pilates clínico</span><span class="text-terracota">✱</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Turma pequena -->
+    <section class="grid md:grid-cols-12 bg-tinta text-papel" aria-labelledby="t-turma">
+      <div class="md:col-span-7 relative min-h-[300px] md:min-h-[520px] bg-[#2a2724]">
+        <img class="absolute inset-0 w-full h-full object-cover" src="imagens/fotos/turma-reformer.webp" alt="Fisioterapeuta acompanha uma aluna no reformer, segurando as pernas dela durante o exercício" width="1400" height="933" loading="lazy">
+      </div>
+      <div class="md:col-span-5 flex flex-col justify-end px-5 md:px-10 py-10 md:py-14">
+        <p class="rotulo text-papel/70 mb-4">Estúdio <span data-c="bairro">Setor Marista</span> · <span data-c="area">180 m²</span></p>
+        <h2 id="t-turma" class="larga font-extrabold text-[clamp(30px,3.6vw,52px)] leading-[1.02] tracking-[-.01em]">No máximo <span class="text-mostarda"><span data-c="alunosTurma">3</span> alunos</span> por turma. Sempre com fisioterapeuta.</h2>
+      </div>
+    </section>
+
+    <!-- Onde dói? -->
+    <section id="onde-doi" class="bg-areia scroll-mt-20" aria-labelledby="t-dor">
+      <div class="mx-auto max-w-[1400px] px-5 md:px-8 py-16 md:py-24 grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-3">
+          <p class="rotulo text-cinza mb-3">(02) · Mapa da dor</p>
+          <h2 id="t-dor" class="larga font-black text-[clamp(44px,5vw,72px)] leading-[.92] tracking-[-.02em]">Onde<br>dói?</h2>
+          <p class="mt-4 text-[15px] leading-relaxed text-cinza max-w-[30ch]">Escolha o corpo, toque no ponto vermelho da região e veja como começamos o tratamento e quais exames trazer.</p>
+          <div class="mt-6 inline-flex border border-tinta" role="group" aria-label="Escolha o corpo">
+            <button type="button" class="px-5 min-h-[44px] text-sm font-semibold aria-pressed:bg-tinta aria-pressed:text-papel" data-sexo="feminino" aria-pressed="true">Feminino</button>
+            <button type="button" class="px-5 min-h-[44px] text-sm font-semibold border-l border-tinta aria-pressed:bg-tinta aria-pressed:text-papel" data-sexo="masculino" aria-pressed="false">Masculino</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div id="bonecos" class="bonecos grid grid-cols-2 gap-2 sm:gap-6 max-w-[440px] mx-auto">
+            <figure>
+              <div class="relative aspect-[2/5] border border-tinta bg-papel" data-vista="frente">
+                <img class="absolute inset-0 w-full h-full object-cover" src="imagens/corpos/feminino-frente.webp" alt="" width="600" height="1499">
+              </div>
+              <figcaption class="mt-2 text-center rotulo text-cinza">Frente</figcaption>
+            </figure>
+            <figure>
+              <div class="relative aspect-[2/5] border border-tinta bg-papel" data-vista="costas">
+                <img class="absolute inset-0 w-full h-full object-cover" src="imagens/corpos/feminino-costas.webp" alt="" width="600" height="1499">
+              </div>
+              <figcaption class="mt-2 text-center rotulo text-cinza">Costas</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <article id="card-regiao" class="card-regiao lg:col-span-4 bg-papel border border-tinta sombra-dura p-6 md:p-7" aria-live="polite">
+          <p class="rotulo text-cinza">Região</p>
+          <h3 id="r-nome" class="larga font-extrabold text-[30px] md:text-[34px] leading-tight mt-1">Lombar</h3>
+          <p class="mt-4 rotulo text-cinza">Como começamos</p>
+          <p id="r-comeco" class="mt-1 text-[15px] leading-relaxed"></p>
+          <dl class="mt-5 pt-4 border-t border-tinta grid grid-cols-2 gap-4">
+            <div><dt class="rotulo text-cinza">Sessões médias</dt><dd id="r-sessoes" class="font-semibold mt-1"></dd></div>
+            <div><dt class="rotulo text-cinza">Foco</dt><dd id="r-foco" class="font-semibold mt-1"></dd></div>
+          </dl>
+          <div class="mt-5 bg-mostarda/20 border-l-4 border-mostarda px-4 py-3">
+            <p class="font-semibold text-[15px]">Traga seus exames desta região</p>
+            <p id="r-exames" class="text-[14px] leading-relaxed mt-1"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- O que fazemos -->
+    <section id="servicos" class="scroll-mt-20" aria-labelledby="t-serv">
+      <div class="mx-auto max-w-[1400px] px-5 md:px-8 py-16 md:py-24">
+        <div class="grid md:grid-cols-12 items-end gap-3 mb-8 md:mb-10">
+          <p class="md:col-span-3 rotulo text-cinza order-first">(03) · Serviços</p>
+          <h2 id="t-serv" class="md:col-span-9 larga font-black text-[clamp(38px,5vw,72px)] leading-none tracking-[-.02em]">O que fazemos</h2>
+        </div>
+        <ul class="border-t border-tinta">
+          <li class="grid grid-cols-[2.5rem_1fr] md:grid-cols-12 gap-x-4 gap-y-1 items-center border-b border-tinta py-5 md:py-6">
+            <span class="font-mono text-[11px] text-cinza md:col-span-1">01</span>
+            <h3 class="larga font-extrabold text-[22px] md:text-[34px] leading-tight md:col-span-6">Fisioterapia ortopédica</h3>
+            <p class="col-start-2 md:col-start-auto md:col-span-5 text-[14px] text-cinza leading-relaxed">Dor crônica, hérnias, tendinites e lesões nas articulações.</p>
+          </li>
+          <li class="grid grid-cols-[2.5rem_1fr] md:grid-cols-12 gap-x-4 gap-y-1 items-center border-b border-tinta py-5 md:py-6">
+            <span class="font-mono text-[11px] text-cinza md:col-span-1">02</span>
+            <h3 class="larga font-extrabold text-[22px] md:text-[34px] leading-tight md:col-span-6">Fisioterapia esportiva</h3>
+            <p class="col-start-2 md:col-start-auto md:col-span-5 text-[14px] text-cinza leading-relaxed">Volta ao esporte depois da lesão: corrida, futebol, crossfit, beach tennis.</p>
+          </li>
+          <li class="grid grid-cols-[2.5rem_1fr] md:grid-cols-12 gap-x-4 gap-y-1 items-center border-b border-tinta py-5 md:py-6">
+            <span class="font-mono text-[11px] text-cinza md:col-span-1">03</span>
+            <h3 class="larga font-extrabold text-[22px] md:text-[34px] leading-tight md:col-span-6">Pilates clínico</h3>
+            <p class="col-start-2 md:col-start-auto md:col-span-5 text-[14px] text-cinza leading-relaxed">Reformer, cadillac e chair, em turmas de até 3 alunos.</p>
+          </li>
+          <li class="grid grid-cols-[2.5rem_1fr] md:grid-cols-12 gap-x-4 gap-y-1 items-center border-b border-tinta py-5 md:py-6">
+            <span class="font-mono text-[11px] text-cinza md:col-span-1">04</span>
+            <h3 class="larga font-extrabold text-[22px] md:text-[34px] leading-tight md:col-span-6">Reabilitação pós-cirúrgica</h3>
+            <p class="col-start-2 md:col-start-auto md:col-span-5 text-[14px] text-cinza leading-relaxed">Protocolo combinado com o seu ortopedista, semana a semana.</p>
+          </li>
+          <li class="grid grid-cols-[2.5rem_1fr] md:grid-cols-12 gap-x-4 gap-y-1 items-center border-b border-tinta py-5 md:py-6">
+            <span class="font-mono text-[11px] text-cinza md:col-span-1">05</span>
+            <h3 class="larga font-extrabold text-[22px] md:text-[34px] leading-tight md:col-span-6">Pilates para gestantes</h3>
+            <p class="col-start-2 md:col-start-auto md:col-span-5 text-[14px] text-cinza leading-relaxed">Do 2º trimestre ao pós-parto, com fisioterapeuta pélvica.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Método: quatro etapas -->
+    <section id="metodo" class="bg-tinta text-papel scroll-mt-20" aria-labelledby="t-met">
+      <div class="mx-auto max-w-[1400px] px-5 md:px-8 py-16 md:py-24">
+        <div class="grid md:grid-cols-12 items-end gap-3 mb-10">
+          <p class="md:col-span-3 rotulo text-papel/70">(04) · Método <span data-c="nome">Movimento</span></p>
+          <h2 id="t-met" class="md:col-span-9 larga font-black text-[clamp(36px,5vw,72px)] leading-[.98] tracking-[-.02em]">Quatro etapas.<br>Nenhum atalho.</h2>
+        </div>
+        <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <li class="relative overflow-hidden min-h-[380px] flex flex-col justify-end bg-[#2a2724] border-b-4 border-terracota p-5">
+            <span class="absolute z-10 top-4 left-5 larga font-black text-[56px] leading-none text-papel" aria-hidden="true">01</span>
+            <img class="absolute inset-0 w-full h-full object-cover" src="imagens/fotos/etapa-avaliacao.webp" alt="Fisioterapeuta avalia a postura de um paciente, com a mão nas costas dele" loading="lazy"><span class="absolute inset-0 bg-gradient-to-t from-tinta via-tinta/55 to-tinta/10" aria-hidden="true"></span>
+            <h3 class="relative larga font-extrabold text-[22px]">Avaliação</h3>
+            <p class="relative mt-2 text-[14px] leading-relaxed text-papel/90">Conversa, testes funcionais e análise de marcha e postura em vídeo. Você sai com um laudo claro e objetivos medidos.</p>
+          </li>
+          <li class="relative overflow-hidden min-h-[380px] flex flex-col justify-end bg-[#2a2724] border-b-4 border-mostarda p-5">
+            <span class="absolute z-10 top-4 left-5 larga font-black text-[56px] leading-none text-papel" aria-hidden="true">02</span>
+            <img class="absolute inset-0 w-full h-full object-cover" src="imagens/fotos/etapa-alivio.webp" alt="Mãos de uma terapeuta pressionando o ombro de um paciente deitado na maca" loading="lazy"><span class="absolute inset-0 bg-gradient-to-t from-tinta via-tinta/55 to-tinta/10" aria-hidden="true"></span>
+            <h3 class="relative larga font-extrabold text-[22px]">Alívio</h3>
+            <p class="relative mt-2 text-[14px] leading-relaxed text-papel/90">Terapia manual, recursos de eletroterapia e orientação para baixar a dor nas primeiras semanas.</p>
+          </li>
+          <li class="relative overflow-hidden min-h-[380px] flex flex-col justify-end bg-[#2a2724] border-b-4 border-papel p-5">
+            <span class="absolute z-10 top-4 left-5 larga font-black text-[56px] leading-none text-papel" aria-hidden="true">03</span>
+            <img class="absolute inset-0 w-full h-full object-cover" src="imagens/fotos/etapa-forca.webp" alt="Instrutora orienta um aluno deitado no aparelho de pilates" loading="lazy"><span class="absolute inset-0 bg-gradient-to-t from-tinta via-tinta/55 to-tinta/10" aria-hidden="true"></span>
+            <h3 class="relative larga font-extrabold text-[22px]">Força</h3>
+            <p class="relative mt-2 text-[14px] leading-relaxed text-papel/90">Exercício com carga que sobe aos poucos e pilates nos aparelhos. A dor diminui quando o corpo fica mais capaz.</p>
+          </li>
+          <li class="relative overflow-hidden min-h-[380px] flex flex-col justify-end bg-[#2a2724] border-b-4 border-oliva p-5">
+            <span class="absolute z-10 top-4 left-5 larga font-black text-[56px] leading-none text-papel" aria-hidden="true">04</span>
+            <img class="absolute inset-0 w-full h-full object-cover" src="imagens/fotos/etapa-autonomia.webp" alt="Pernas de um corredor em movimento na pista, ao sol" loading="lazy"><span class="absolute inset-0 bg-gradient-to-t from-tinta via-tinta/55 to-tinta/10" aria-hidden="true"></span>
+            <h3 class="relative larga font-extrabold text-[22px]">Autonomia</h3>
+            <p class="relative mt-2 text-[14px] leading-relaxed text-papel/90">Alta com plano de manutenção, no estúdio, na academia ou em casa, com vídeos feitos para você.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Planos -->
+    <section id="planos" class="scroll-mt-20" aria-labelledby="t-planos">
+      <div class="mx-auto max-w-[1400px] px-5 md:px-8 py-16 md:py-24">
+        <div class="grid md:grid-cols-12 items-end gap-3 mb-8">
+          <p class="md:col-span-3 rotulo text-cinza">(05) · Planos de pilates</p>
+          <h2 id="t-planos" class="md:col-span-9 larga font-black text-[clamp(38px,5vw,72px)] leading-none tracking-[-.02em]">Escolha seu ritmo</h2>
+        </div>
+        <div class="inline-flex border border-tinta mb-6" role="group" aria-label="Aulas por semana">
+          <button type="button" class="px-4 min-h-[44px] text-sm font-semibold aria-pressed:bg-tinta aria-pressed:text-papel" data-freq="1" aria-pressed="false">1x/semana</button>
+          <button type="button" class="px-4 min-h-[44px] text-sm font-semibold border-l border-tinta aria-pressed:bg-tinta aria-pressed:text-papel" data-freq="2" aria-pressed="true">2x/semana</button>
+          <button type="button" class="px-4 min-h-[44px] text-sm font-semibold border-l border-tinta aria-pressed:bg-tinta aria-pressed:text-papel" data-freq="3" aria-pressed="false">3x/semana</button>
+        </div>
+        <div class="grid md:grid-cols-3 border border-tinta">
+          <div class="p-6 md:p-7">
+            <p class="rotulo text-cinza">Mensal</p>
+            <p class="mt-3 larga font-black leading-none"><span class="text-xl align-top">R$</span> <span class="text-[64px] md:text-[72px]" data-preco="mensal">390</span></p>
+            <p class="mt-4 text-[14px] text-cinza">Sem fidelidade. Bom para conhecer o método.</p>
+          </div>
+          <div class="p-6 md:p-7 bg-tinta text-papel">
+            <p class="rotulo text-mostarda">Trimestral · Mais escolhido</p>
+            <p class="mt-3 larga font-black leading-none"><span class="text-xl align-top">R$</span> <span class="text-[64px] md:text-[72px]" data-preco="trimestral">350</span></p>
+            <p class="mt-4 text-[14px] text-papel/80">Reavaliação inclusa no fim do ciclo.</p>
+          </div>
+          <div class="p-6 md:p-7 border-t md:border-t-0 md:border-l border-tinta">
+            <p class="rotulo text-cinza">Semestral</p>
+            <p class="mt-3 larga font-black leading-none"><span class="text-xl align-top">R$</span> <span class="text-[64px] md:text-[72px]" data-preco="semestral">320</span></p>
+            <p class="mt-4 text-[14px] text-cinza">Duas reavaliações e uma sessão de fisioterapia avulsa.</p>
+          </div>
+        </div>
+        <p class="mt-3 font-mono text-[10px] uppercase tracking-[.08em] text-cinza">Valores mensais fictícios, para demonstração.</p>
+      </div>
+    </section>
+
+    <!-- Agendar -->
+    <section id="agendar" class="bg-terracota text-papel scroll-mt-20" aria-labelledby="t-agendar">
+      <div class="mx-auto max-w-[1400px] px-5 md:px-8 py-16 md:py-24 grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-6">
+          <h2 id="t-agendar" class="larga font-black text-[clamp(48px,6.4vw,96px)] leading-[.9] tracking-[-.02em]">Bora<br>começar?</h2>
+          <p class="mt-6 text-[15px] leading-relaxed max-w-[38ch]">Leve seus exames de imagem e laudos na primeira consulta. Se não tiver, tudo bem: a avaliação diz se precisa.</p>
+        </div>
+        <form id="form-agendar" class="md:col-span-5 md:col-start-8 grid gap-6" novalidate>
+          <div>
+            <label for="f-nome" class="rotulo">Nome</label>
+            <input id="f-nome" name="nome" autocomplete="name" required maxlength="80" class="mt-1 w-full bg-transparent border-0 border-b-2 border-papel/80 focus:border-papel outline-none py-2 text-lg placeholder:text-papel/60">
+          </div>
+          <div>
+            <label for="f-whats" class="rotulo">WhatsApp</label>
+            <input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" class="mt-1 w-full bg-transparent border-0 border-b-2 border-papel/80 focus:border-papel outline-none py-2 text-lg" aria-describedby="f-whats-ajuda">
+            <p id="f-whats-ajuda" class="mt-1 text-[13px] text-papel/85">Com DDD, só para a gente responder.</p>
+          </div>
+          <fieldset>
+            <legend class="rotulo">Interesse</legend>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <button type="button" class="rounded-full border border-papel px-4 min-h-[44px] text-sm font-semibold aria-pressed:bg-papel aria-pressed:text-terracota" data-interesse="Fisioterapia" aria-pressed="true">Fisioterapia</button>
+              <button type="button" class="rounded-full border border-papel px-4 min-h-[44px] text-sm font-semibold aria-pressed:bg-papel aria-pressed:text-terracota" data-interesse="Pilates" aria-pressed="false">Pilates</button>
+              <button type="button" class="rounded-full border border-papel px-4 min-h-[44px] text-sm font-semibold aria-pressed:bg-papel aria-pressed:text-terracota" data-interesse="Os dois" aria-pressed="false">Os dois</button>
+            </div>
+          </fieldset>
+          <p id="f-erro" class="hidden bg-tinta text-papel text-[14px] px-4 py-3" role="alert"></p>
+          <button type="submit" class="justify-self-start inline-flex items-center gap-4 bg-tinta text-papel font-semibold px-5 min-h-[52px] hover:bg-papel hover:text-tinta transition-colors">
+            Quero minha avaliação
+            <span class="w-7 h-7 rounded-full bg-papel text-tinta grid place-items-center" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span>
+          </button>
+          <p class="text-[13px] text-papel/85 -mt-2">Abre o WhatsApp com a mensagem pronta. Nada fica guardado no site.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-tinta text-papel overflow-hidden">
+    <div class="mx-auto max-w-[1400px] px-5 md:px-8 pt-12 pb-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 text-[14px] leading-relaxed">
+      <div>
+        <p class="rotulo text-papel/70 mb-2">Endereço</p>
+        <p data-c="endereco">Rua Fictícia, 1000 · Setor Marista</p>
+        <p><span data-c="cidade">Goiânia</span>/<span data-c="uf">GO</span></p>
+      </div>
+      <div>
+        <p class="rotulo text-papel/70 mb-2">Contato</p>
+        <p><a class="inline-flex min-h-[44px] items-center hover:underline" data-c="telefone" data-href="whats" href="#agendar">(62) 90000-0000</a></p>
+        <p><a class="inline-flex min-h-[44px] items-center hover:underline" data-c="email" data-href="email" href="#agendar">ola@movimento.exemplo</a></p>
+      </div>
+      <div>
+        <p class="rotulo text-papel/70 mb-2">Responsável técnica</p>
+        <p data-c="responsavel">Dra. Ana Ribeiro</p>
+        <p data-c="crefito">CREFITO-11 000000-F (fictício)</p>
+      </div>
+      <div>
+        <p class="rotulo text-papel/70 mb-2">Créditos</p>
+        <p class="text-papel/80">Clínica fictícia. Fotos e vídeo ilustrativos, do Pexels.</p>
+      </div>
+    </div>
+    <div class="mx-auto max-w-[1400px] px-5 md:px-8 border-t border-papel/15">
+      <p class="larga font-black uppercase text-terracota leading-[.8] tracking-[-.03em] text-[12vw] whitespace-nowrap pt-6 select-none" aria-hidden="true"><span data-c="nome" data-encaixa>Movimento</span></p>
+      <p class="text-[12px] text-papel/70 pb-2"><a href="https://bonidigital.com.br" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center hover:text-papel">Site por Boni Digital Studio</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Dados da clínica: trocar aqui para cada cliente =====
+    const CLINICA = {
+      nome: 'Movimento',
+      cidade: 'Goiânia', cidadeCurta: 'GYN', uf: 'GO',
+      bairro: 'Setor Marista',
+      endereco: 'Rua Fictícia, 1000 · Setor Marista',
+      whatsapp: '5562900000000',            // só números, com 55 e DDD
+      telefone: '(62) 90000-0000',
+      email: 'ola@movimento.exemplo',
+      responsavel: 'Dra. Ana Ribeiro',
+      crefito: 'CREFITO-11 000000-F (fictício)',
+      desde: '2016',
+      sessao: '50 min',
+      horario: 'Seg a sáb · 6h às 21h',
+      area: '180 m²',
+      alunosTurma: '3',
+    };
+    // Também trocar à mão: <title> e meta description no <head>, e as fotos/vídeo.
+
+    // ===== Mapa da dor: textos por região (ajustar ao método da clínica) =====
+    // x, y: posição do ponto na imagem do corpo (caixa de 200 × 500), por corpo.
+    const REGIOES = {
+      frente: [
+        { id: 'atm', nome: 'Cabeça e ATM', pos: { feminino: [120, 60], masculino: [108, 70] },
+          comeco: 'Avaliamos a abertura da boca, a postura da cabeça e o pescoço. Nas primeiras sessões, liberação da musculatura da mandíbula e exercícios de controle.',
+          sessoes: '6–8', foco: 'Mandíbula e cervical',
+          exames: 'Ressonância ou tomografia da ATM, se tiver, e o encaminhamento do dentista.' },
+        { id: 'ombro', nome: 'Ombro', pos: { feminino: [59, 103], masculino: [38, 108] },
+          comeco: 'Testes de amplitude e força do manguito rotador. Começamos com alívio da dor e mobilidade, e a força entra a partir da 2ª semana.',
+          sessoes: '10–15', foco: 'Manguito e escápula',
+          exames: 'Ultrassom ou ressonância do ombro e laudo do ortopedista.' },
+        { id: 'cotovelo', nome: 'Cotovelo e punho', pos: { feminino: [155, 175], masculino: [150, 185] },
+          comeco: 'Avaliamos a pegada, os tendões e o seu uso no trabalho e no esporte. Primeiras sessões com carga leve no tendão e ajuste de postura no computador.',
+          sessoes: '8–12', foco: 'Tendões do antebraço',
+          exames: 'Ultrassom do cotovelo ou punho; eletroneuromiografia, se houver formigamento.' },
+        { id: 'quadril', nome: 'Quadril e virilha', pos: { feminino: [128, 230], masculino: [128, 270] },
+          comeco: 'Testes de mobilidade do quadril e da marcha. Liberação e ativação de glúteos e core já nas primeiras sessões.',
+          sessoes: '10–12', foco: 'Quadril e core',
+          exames: 'Raio-X da bacia ou ressonância do quadril e laudos.' },
+        { id: 'joelho', nome: 'Joelho', pos: { feminino: [88, 345], masculino: [80, 345] },
+          comeco: 'Avaliamos o alinhamento ao agachar e ao subir degrau. Começamos com controle da dor e fortalecimento de quadríceps e quadril.',
+          sessoes: '10–15', foco: 'Quadríceps e quadril',
+          exames: 'Raio-X ou ressonância do joelho; se operou, o relatório da cirurgia.' },
+        { id: 'tornozelo', nome: 'Tornozelo e pé', pos: { feminino: [95, 465], masculino: [123, 426] },
+          comeco: 'Teste de equilíbrio, de mobilidade do tornozelo e da pisada. Primeiras sessões com propriocepção e fortalecimento do pé.',
+          sessoes: '8–12', foco: 'Equilíbrio e pisada',
+          exames: 'Raio-X ou ressonância do tornozelo e, se tiver, o exame de baropodometria.' },
+      ],
+      costas: [
+        { id: 'cervical', nome: 'Cervical', pos: { feminino: [100, 75], masculino: [98, 86] },
+          comeco: 'Avaliamos a postura, a mobilidade do pescoço e se a dor desce para o braço. Começamos com terapia manual e exercícios de estabilização.',
+          sessoes: '8–12', foco: 'Pescoço e postura',
+          exames: 'Raio-X ou ressonância da coluna cervical e laudos.' },
+        { id: 'toracica', nome: 'Torácica e escápula', pos: { feminino: [75, 115], masculino: [65, 130] },
+          comeco: 'Teste de mobilidade da coluna torácica e do movimento da escápula. Primeiras sessões com mobilidade e ativação da musculatura das costas.',
+          sessoes: '8–10', foco: 'Mobilidade torácica',
+          exames: 'Raio-X da coluna torácica, se tiver.' },
+        { id: 'lombar', nome: 'Lombar', pos: { feminino: [98, 168], masculino: [95, 235] },
+          comeco: 'A queixa número um do estúdio. Começamos com teste de mobilidade e de controle do core, liberação miofascial e, a partir da 3ª sessão, pilates no reformer.',
+          sessoes: '10–12', foco: 'Core e quadril',
+          exames: 'Raio-X ou ressonância da coluna lombar, laudos e receitas.' },
+        { id: 'gluteo', nome: 'Glúteo e ciático', pos: { feminino: [125, 240], masculino: [120, 295] },
+          comeco: 'Testes para saber se a dor vem da coluna, do quadril ou do nervo ciático. Primeiras sessões com mobilidade neural e alívio da dor.',
+          sessoes: '10–14', foco: 'Nervo ciático e glúteos',
+          exames: 'Ressonância da coluna lombar ou da bacia e eletroneuromiografia, se tiver.' },
+        { id: 'posterior', nome: 'Posterior da coxa', pos: { feminino: [95, 300], masculino: [65, 330] },
+          comeco: 'Avaliamos se é estiramento, encurtamento ou dor que vem da lombar. Primeiras sessões com carga leve e alongamento ativo.',
+          sessoes: '6–10', foco: 'Isquiotibiais',
+          exames: 'Ultrassom ou ressonância da coxa, se foi lesão no esporte.' },
+        { id: 'panturrilha', nome: 'Panturrilha e Aquiles', pos: { feminino: [118, 395], masculino: [120, 395] },
+          comeco: 'Teste de força da panturrilha e do tendão de Aquiles. Começamos com exercícios de carga progressiva no tendão.',
+          sessoes: '8–12', foco: 'Tendão de Aquiles',
+          exames: 'Ultrassom do tendão de Aquiles ou da panturrilha.' },
+      ],
+    };
+
+    const PRECOS = { // valores fictícios por aulas na semana
+      1: { mensal: 290, trimestral: 260, semestral: 240 },
+      2: { mensal: 390, trimestral: 350, semestral: 320 },
+      3: { mensal: 490, trimestral: 440, semestral: 400 },
+    };
+
+    const reduzMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const linkWhats = texto => `https://wa.me/${CLINICA.whatsapp}${texto ? `?text=${encodeURIComponent(texto)}` : ''}`;
+
+    // Preenche os dados da clínica (o texto no HTML é só o padrão da demonstração)
+    document.querySelectorAll('[data-c]').forEach(el => {
+      if (el.dataset.c in CLINICA) el.textContent = CLINICA[el.dataset.c];
+      else console.warn(`CLINICA.${el.dataset.c} não definido`);
+    });
+    document.querySelectorAll('[data-href="whats"]').forEach(a => a.href = linkWhats());
+    document.querySelectorAll('[data-href="email"]').forEach(a => a.href = `mailto:${CLINICA.email}`);
+
+    // Grupo de botões em que só um fica marcado (aria-pressed; o visual vem das classes aria-pressed:)
+    function escolhe(seletor, aoEscolher) {
+      const botoes = document.querySelectorAll(seletor);
+      botoes.forEach(btn => btn.addEventListener('click', () => {
+        if (btn.getAttribute('aria-pressed') === 'true') return;
+        botoes.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        aoEscolher(btn);
+      }));
+    }
+
+    // Troca suave: some, atualiza, volta (direto com movimento reduzido)
+    function troca(el, classe, ms, atualiza) {
+      if (reduzMovimento) return atualiza();
+      el.classList.add(classe);
+      setTimeout(() => { atualiza(); el.classList.remove(classe); }, ms);
+    }
+
+    // Título letra a letra
+    document.querySelectorAll('[data-letras]').forEach(linha => {
+      let i = Number(linha.dataset.atraso || 0);
+      const quebra = no => {
+        [...no.childNodes].forEach(filho => {
+          if (filho.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            [...filho.textContent].forEach(ch => {
+              const s = document.createElement('span');
+              s.className = 'letra'; s.textContent = ch === ' ' ? '\u00a0' : ch;
+              s.style.animationDelay = `${0.15 + i++ * 0.045}s`;
+              frag.appendChild(s);
+            });
+            filho.replaceWith(frag);
+          } else quebra(filho);
+        });
+      };
+      quebra(linha);
+    });
+
+    // Nome gigante do rodapé ocupa a largura exata (serve para qualquer nome de clínica)
+    const nomeGigante = document.querySelector('[data-encaixa]');
+    let quadro = 0;
+    const encaixa = () => {
+      const p = nomeGigante.parentElement;
+      p.style.fontSize = '100px';
+      p.style.fontSize = `${100 * p.clientWidth / nomeGigante.offsetWidth * 0.99}px`;
+    };
+    document.fonts.ready.then(encaixa);
+    addEventListener('resize', () => { cancelAnimationFrame(quadro); quadro = requestAnimationFrame(encaixa); });
+
+    // Faixa corrida: duplica o conteúdo para o loop não ter emenda
+    const faixa = document.querySelector('[data-faixa]');
+    faixa.after(faixa.cloneNode(true));
+
+    // Aluna do topo: os 120 quadros são a "ida" do movimento. Ela vai e volta numa curva de cosseno
+    // (desacelera em cada ponta, sem tranco) e cada quadro se funde no seguinte, então não há emenda:
+    // parece um loop infinito. Com movimento reduzido fica parada no primeiro quadro.
+    const TOTAL_QUADROS = 120;
+    const CICLO_MS = 16000; // ida e volta completas
+    // recorte do quadro (540 × 928) centrado no corpo dela, sem a parede vazia: ela fica maior e no meio
+    const RECORTE = { x: 160, y: 70, w: 360, h: 780 };
+    const tela = document.getElementById('aluna');
+    const pincel = tela.getContext('2d');
+    const pausarAluna = document.getElementById('pausar-aluna');
+    const quadros = [];
+    const prontos = [];
+    let tempo = 0, ultimoInstante = 0, quadroAnimacao = 0, pausada = false, visivel = true;
+
+    const prontoPerto = (i, passo) => { while (i >= 0 && i < TOTAL_QUADROS && !prontos[i]) i += passo; return prontos[i] ? i : -1; };
+    const desenhaAluna = posicao => {
+      const a = prontoPerto(Math.floor(posicao), -1);
+      if (a < 0) return;
+      const b = prontoPerto(Math.min(TOTAL_QUADROS - 1, Math.floor(posicao) + 1), 1);
+      pincel.globalAlpha = 1;
+      const pinta = img => pincel.drawImage(img, RECORTE.x, RECORTE.y, RECORTE.w, RECORTE.h, 0, 0, tela.width, tela.height);
+      pinta(quadros[a]);
+      if (b > a) { pincel.globalAlpha = (posicao - a) / (b - a); pinta(quadros[b]); }
+    };
+    const carregaQuadro = i => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => { prontos[i] = true; if (i === 0) desenhaAluna(0); };
+      img.src = `videos/quadros/q-${String(i).padStart(3, '0')}.webp`;
+      quadros[i] = img;
+    };
+    const anima = instante => {
+      tempo += Math.min(100, instante - (ultimoInstante || instante)); // aba escondida não dá salto
+      ultimoInstante = instante;
+      const fase = (1 - Math.cos(2 * Math.PI * tempo / CICLO_MS)) / 2; // 0 → 1 → 0, suave
+      desenhaAluna(fase * (TOTAL_QUADROS - 1));
+      quadroAnimacao = requestAnimationFrame(anima);
+    };
+    const ligaAluna = () => {
+      cancelAnimationFrame(quadroAnimacao);
+      ultimoInstante = 0;
+      if (!pausada && visivel) quadroAnimacao = requestAnimationFrame(anima);
+    };
+
+    carregaQuadro(0);
+    if (!reduzMovimento) {
+      addEventListener('load', () => {
+        for (const passo of [16, 8, 4, 2, 1])
+          for (let i = passo; i < TOTAL_QUADROS; i += passo) if (!quadros[i]) carregaQuadro(i);
+        pausarAluna.classList.replace('hidden', 'grid');
+        ligaAluna();
+      }, { once: true });
+      // fora da tela não gasta processamento
+      new IntersectionObserver(([e]) => { visivel = e.isIntersecting; ligaAluna(); }).observe(tela);
+      pausarAluna.addEventListener('click', () => {
+        pausada = !pausada;
+        pausarAluna.setAttribute('aria-pressed', String(pausada));
+        pausarAluna.setAttribute('aria-label', pausada ? 'Continuar movimento' : 'Pausar movimento');
+        pausarAluna.querySelector('[data-icone="pausar"]').classList.toggle('hidden', pausada);
+        pausarAluna.querySelector('[data-icone="continuar"]').classList.toggle('hidden', !pausada);
+        ligaAluna();
+      });
+    }
+
+    // Mapa da dor: os 12 pontos são criados uma vez; trocar o corpo só muda imagem e posição
+    let sexo = 'feminino';
+    let ativa = REGIOES.costas.find(r => r.id === 'lombar');
+    const caixaBonecos = document.getElementById('bonecos');
+    const card = document.getElementById('card-regiao');
+    const pontos = [];
+
+    for (const vista of ['frente', 'costas']) {
+      const caixa = caixaBonecos.querySelector(`[data-vista="${vista}"]`);
+      for (const r of REGIOES[vista]) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ponto';
+        b.setAttribute('aria-label', `${r.nome} (${vista})`);
+        b.setAttribute('aria-pressed', String(r === ativa));
+        b.addEventListener('click', () => mostraRegiao(r));
+        caixa.appendChild(b);
+        pontos.push({ b, r });
+      }
+    }
+
+    function posicionaPontos() {
+      caixaBonecos.querySelectorAll('[data-vista]').forEach(caixa => {
+        caixa.querySelector('img').src = `imagens/corpos/${sexo}-${caixa.dataset.vista}.webp`;
+      });
+      for (const { b, r } of pontos) {
+        const [x, y] = r.pos[sexo];
+        b.style.left = `${(x / 200) * 100}%`;
+        b.style.top = `${(y / 500) * 100}%`;
+      }
+    }
+
+    const campos = ['nome', 'comeco', 'sessoes', 'foco', 'exames'].map(k => [k, document.getElementById(`r-${k}`)]);
+    const preencheCard = r => campos.forEach(([k, el]) => el.textContent = r[k]);
+
+    function mostraRegiao(r) {
+      ativa = r;
+      pontos.forEach(p => p.b.setAttribute('aria-pressed', String(p.r === r)));
+      troca(card, 'trocando', 200, () => preencheCard(r));
+    }
+
+
+    escolhe('[data-sexo]', btn => {
+      sexo = btn.dataset.sexo;
+      troca(caixaBonecos, 'saindo', 300, posicionaPontos);
+    });
+    posicionaPontos();
+    preencheCard(ativa);
+
+    // Planos
+    escolhe('[data-freq]', btn => {
+      const p = PRECOS[btn.dataset.freq];
+      document.querySelectorAll('[data-preco]').forEach(el => el.textContent = p[el.dataset.preco]);
+    });
+
+    // Formulário → WhatsApp com mensagem pronta (nada é enviado a servidor)
+    let interesse = 'Fisioterapia';
+    escolhe('[data-interesse]', btn => interesse = btn.dataset.interesse);
+    document.getElementById('form-agendar').addEventListener('submit', e => {
+      e.preventDefault();
+      const nome = document.getElementById('f-nome').value.trim();
+      const whats = document.getElementById('f-whats').value.replace(/\D/g, '');
+      const erro = document.getElementById('f-erro');
+      const falta = !nome ? ['f-nome', 'Escreva seu nome.'] : whats.length < 10 ? ['f-whats', 'Confira o WhatsApp: com DDD, pelo menos 10 números.'] : null;
+      if (falta) { erro.textContent = falta[1]; erro.classList.remove('hidden'); document.getElementById(falta[0]).focus(); return; }
+      erro.classList.add('hidden');
+      const msg = `Olá! Sou ${nome} e quero agendar minha avaliação inicial (${interesse}). Região que incomoda: ${ativa.nome}. Meu WhatsApp: ${whats}.`;
+      window.open(linkWhats(msg), '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
