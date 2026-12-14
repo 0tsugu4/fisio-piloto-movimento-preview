@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta name="robots" content="noindex">
   <meta charset="utf-8">
+  <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Movimento Fisioterapia & Pilates · Setor Marista, Goiânia</title>
   <meta name="description" content="Fisioterapia ortopédica, esportiva e pilates clínico no Setor Marista, em Goiânia. Turmas de no máximo 3 alunos, sempre com fisioterapeuta. Agende sua avaliação inicial.">
@@ -521,36 +521,36 @@
     const faixa = document.querySelector('[data-faixa]');
     faixa.after(faixa.cloneNode(true));
 
-    // Aluna do topo: os 120 quadros são a "ida" do movimento. Ela vai e volta numa curva de cosseno
-    // (desacelera em cada ponta, sem tranco) e cada quadro se funde no seguinte, então não há emenda:
-    // parece um loop infinito. Com movimento reduzido fica parada no primeiro quadro.
-    const TOTAL_QUADROS = 120;
-    const CICLO_MS = 16000; // ida e volta completas
+    // Aluna do topo: os 175 quadros são a "ida" do movimento, todos os quadros reais do vídeo (25 por
+    // segundo). Ela vai e volta numa curva de cosseno (desacelera em cada ponta, sem tranco) e cada
+    // quadro se funde no seguinte, então não há emenda: parece um loop infinito. Para não engasgar,
+    // todos os quadros são decodificados e recortados antes (ImageBitmap) e a animação só começa
+    // com tudo pronto; até lá fica o primeiro quadro. Com movimento reduzido fica parada nele.
+    const TOTAL_QUADROS = 175;
+    const CICLO_MS = 20000; // ida e volta completas: no meio do gesto, perto da velocidade real do vídeo
     // recorte do quadro (540 × 928) centrado no corpo dela, sem a parede vazia: ela fica maior e no meio
     const RECORTE = { x: 160, y: 70, w: 360, h: 780 };
     const tela = document.getElementById('aluna');
     const pincel = tela.getContext('2d');
     const pausarAluna = document.getElementById('pausar-aluna');
     const quadros = [];
-    const prontos = [];
-    let tempo = 0, ultimoInstante = 0, quadroAnimacao = 0, pausada = false, visivel = true;
+    let tempo = 0, ultimoInstante = 0, quadroAnimacao = 0, pausada = false, visivel = true, tudoPronto = false, ultimaPosicao = -1;
 
-    const prontoPerto = (i, passo) => { while (i >= 0 && i < TOTAL_QUADROS && !prontos[i]) i += passo; return prontos[i] ? i : -1; };
-    const desenhaAluna = posicao => {
-      const a = prontoPerto(Math.floor(posicao), -1);
-      if (a < 0) return;
-      const b = prontoPerto(Math.min(TOTAL_QUADROS - 1, Math.floor(posicao) + 1), 1);
-      pincel.globalAlpha = 1;
-      const pinta = img => pincel.drawImage(img, RECORTE.x, RECORTE.y, RECORTE.w, RECORTE.h, 0, 0, tela.width, tela.height);
-      pinta(quadros[a]);
-      if (b > a) { pincel.globalAlpha = (posicao - a) / (b - a); pinta(quadros[b]); }
-    };
-    const carregaQuadro = i => {
+    const urlQuadro = i => `videos/quadros/q-${String(i).padStart(3, '0')}.webp`;
+    // decodifica e já recorta: desenhar um ImageBitmap pronto não trava a tela
+    const preparaQuadro = async i => {
       const img = new Image();
-      img.decoding = 'async';
-      img.onload = () => { prontos[i] = true; if (i === 0) desenhaAluna(0); };
-      img.src = `videos/quadros/q-${String(i).padStart(3, '0')}.webp`;
-      quadros[i] = img;
+      img.src = urlQuadro(i);
+      await img.decode();
+      return createImageBitmap(img, RECORTE.x, RECORTE.y, RECORTE.w, RECORTE.h);
+    };
+    const desenhaAluna = posicao => {
+      if (Math.abs(posicao - ultimaPosicao) < 0.02) return; // nas pontas ela quase para: não redesenha à toa
+      ultimaPosicao = posicao;
+      const a = Math.floor(posicao), b = Math.min(TOTAL_QUADROS - 1, a + 1);
+      pincel.globalAlpha = 1;
+      pincel.drawImage(quadros[a], 0, 0, tela.width, tela.height);
+      if (b > a) { pincel.globalAlpha = posicao - a; pincel.drawImage(quadros[b], 0, 0, tela.width, tela.height); }
     };
     const anima = instante => {
       tempo += Math.min(100, instante - (ultimoInstante || instante)); // aba escondida não dá salto
@@ -562,14 +562,16 @@
     const ligaAluna = () => {
       cancelAnimationFrame(quadroAnimacao);
       ultimoInstante = 0;
-      if (!pausada && visivel) quadroAnimacao = requestAnimationFrame(anima);
+      if (tudoPronto && !pausada && visivel) quadroAnimacao = requestAnimationFrame(anima);
     };
 
-    carregaQuadro(0);
+    preparaQuadro(0).then(q => { quadros[0] = q; desenhaAluna(0); }).catch(() => {});
     if (!reduzMovimento) {
-      addEventListener('load', () => {
-        for (const passo of [16, 8, 4, 2, 1])
-          for (let i = passo; i < TOTAL_QUADROS; i += passo) if (!quadros[i]) carregaQuadro(i);
+      addEventListener('load', async () => {
+        const resto = [];
+        for (let i = 1; i < TOTAL_QUADROS; i++) resto.push(preparaQuadro(i).then(q => { quadros[i] = q; }));
+        try { await Promise.all(resto); } catch { return; } // se faltar quadro, ela fica parada no primeiro
+        tudoPronto = true;
         pausarAluna.classList.replace('hidden', 'grid');
         ligaAluna();
       }, { once: true });
